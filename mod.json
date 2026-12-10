@@ -2,13 +2,14 @@
   "geode": "4.0.0",
   "gd": { "android": "2.206", "win": "2.206" },
   "id": "tunombre.clickfixplus",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "name": "ClickFix+",
   "developer": "tunombre",
-  "description": "Alinea clicks al tick con compensacion de latencia y calibracion por dispositivo.",
+  "description": "Compensa la latencia de entrada y alinea los clicks al tick de fisica.",
   "settings": {
-    "lag-ticks": { "type": "int", "default": 11, "name": "Latencia (ticks)", "min": 0, "max": 40 },
+    "enabled": { "type": "bool", "default": true, "name": "Activar" },
+    "lag-ticks": { "type": "int", "default": 11, "name": "Latencia (ticks)", "min": 0, "max": 40, "description": "Cuantos ticks hacia atras se adelanta el click. 240 tps = 4.16 ms por tick. 11 ticks = 46 ms." },
     "min-hold": { "type": "int", "default": 2, "name": "Hold minimo (ticks)", "min": 0, "max": 8 },
-    "enabled": { "type": "bool", "default": true, "name": "Activar" }
+    "debug": { "type": "bool", "default": false, "name": "Mostrar error del ultimo tap" }
   }
 }
