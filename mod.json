@@ -1,0 +1,14 @@
+{
+  "geode": "4.0.0",
+  "gd": { "android": "2.206", "win": "2.206" },
+  "id": "tunombre.clickfixplus",
+  "version": "1.0.0",
+  "name": "ClickFix+",
+  "developer": "tunombre",
+  "description": "Alinea clicks al tick con compensacion de latencia y calibracion por dispositivo.",
+  "settings": {
+    "lag-ticks": { "type": "int", "default": 11, "name": "Latencia (ticks)", "min": 0, "max": 40 },
+    "min-hold": { "type": "int", "default": 2, "name": "Hold minimo (ticks)", "min": 0, "max": 8 },
+    "enabled": { "type": "bool", "default": true, "name": "Activar" }
+  }
+}
