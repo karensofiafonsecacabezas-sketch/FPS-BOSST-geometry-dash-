@@ -1,28 +1,25 @@
 name: Build mod
 
 on:
-  push:
-    branches:
-      - main
-    tags:
-      - "v*"
-  pull_request:
-  workflow_dispatch:
+ push:
+ pull_request:
+ workflow_dispatch:
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Build mod
-        uses: geode-sdk/build-geode-mod@main
-        with:
-          name: ClickFixPlus
-          id: clickfixplus
-          package: com.tu.clickfixplus
-          bundle: com.tu.clickfixplus
-          version: v1.0.0
-          sdk: v4.0.0
-          target: v4.0.0
-          platform: android64
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+ build:
+ runs-on: ubuntu-latest
+ steps:
+ - name: Checkout
+ uses: actions/checkout@v4
+
+ - name: Build the mod
+ id: build-mod
+ uses: geode-sdk/build-geode-mod@main
+ with:
+ target: Android64
+
+ - name: Upload artifact
+ uses: actions/upload-artifact@v4
+ with:
+ name: ClickFixPlus-android64
+ path: ${{ steps.build-mod.outputs.build-output }}
