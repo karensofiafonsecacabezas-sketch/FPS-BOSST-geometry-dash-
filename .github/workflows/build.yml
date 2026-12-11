@@ -1,37 +1,27 @@
-name: build
+name: Build mod
+
 on:
-  workflow_dispatch:
   push:
-    branches: ["**"]
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+  workflow_dispatch:
 
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        config:
-          - name: Android64
-            os: ubuntu-latest
-            target: Android64
-
-    name: ${{ matrix.config.name }}
-    runs-on: ${{ matrix.config.os }}
-
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Build the mod
+      - name: Build mod
         uses: geode-sdk/build-geode-mod@main
         with:
-          bindings: geode-sdk/bindings
-          bindings-ref: main
-          target: ${{ matrix.config.target }}
-          build-config: RelWithDebInfo
-          export-pch: true
-
-      - name: Package
-        uses: actions/upload-artifact@v4
-        with:
-          name: clickfix-android
-          path: build
-          if-no-files-found: error
+          name: ClickFixPlus
+          id: clickfixplus
+          package: com.tu.clickfixplus
+          bundle: com.tu.clickfixplus
+          version: v1.0.0
+          sdk: v4.0.0
+          target: v4.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
