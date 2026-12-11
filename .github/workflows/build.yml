@@ -23,5 +23,6 @@ jobs:
           version: v1.0.0
           sdk: v4.0.0
           target: v4.0.0
+          platform: android64
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
